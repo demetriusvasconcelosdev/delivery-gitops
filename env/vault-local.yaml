@@ -1,0 +1,5 @@
+environment: dev
+image: vault-dice:1.0.0
+user: 10001
+port: 8000
+probe: /health

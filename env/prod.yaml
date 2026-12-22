@@ -1,0 +1,6 @@
+environment: prod
+replicas: 3
+scaling:
+  enabled: true
+  max: 9
+  cpu: 65

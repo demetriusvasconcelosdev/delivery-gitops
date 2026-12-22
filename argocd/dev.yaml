@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: delivery-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/demetriusvasconcelosdev/delivery-gitops.git
+    targetRevision: main
+    path: chart
+    helm:
+      valueFiles: ["../env/dev.yaml"]
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: delivery-dev
+  syncPolicy:
+    syncOptions: ["CreateNamespace=true"]
+    automated: {prune: true, selfHeal: true}

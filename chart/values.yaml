@@ -1,0 +1,10 @@
+image: nginxinc/nginx-unprivileged:1.27.5-alpine
+port: 8080
+probe: /
+environment: dev
+replicas: 2
+scaling:
+  enabled: false
+  max: 6
+  cpu: 70
+user: 101
