@@ -1,16 +1,28 @@
+Ambiente dev
 ==> Linting chart
 [INFO] Chart.yaml: icon is recommended
 
 1 chart(s) linted, 0 chart(s) failed
 Summary: 3 resources found parsing stdin - Valid: 3, Invalid: 0, Errors: 0, Skipped: 0
+Ambiente prod
 ==> Linting chart
 [INFO] Chart.yaml: icon is recommended
 
 1 chart(s) linted, 0 chart(s) failed
 Summary: 4 resources found parsing stdin - Valid: 4, Invalid: 0, Errors: 0, Skipped: 0
+Ambiente vault-local
 ==> Linting chart
 [INFO] Chart.yaml: icon is recommended
 
 1 chart(s) linted, 0 chart(s) failed
 Summary: 3 resources found parsing stdin - Valid: 3, Invalid: 0, Errors: 0, Skipped: 0
-Cinco configurações inválidas bloqueadas
+Bloqueado image=nginx:latest
+Bloqueado image=nginx
+Bloqueado replicas=2
+Bloqueado scaling.max=2
+Bloqueado environment=qa
+Bloqueado port=70000
+Bloqueado user=0
+Bloqueado scaling.cpu=101
+Bloqueado probe=health
+Bloqueado replicas=3.5

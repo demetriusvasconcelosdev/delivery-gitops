@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Contrato de implantação HTTP",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["image", "port", "probe", "environment", "replicas", "user", "scaling"],
+  "properties": {
+    "image": {"type":"string","pattern":"^[^ ]+$"},
+    "port": {"type":"integer","minimum":1024,"maximum":65535},
+    "probe": {"type":"string","pattern":"^/[^ ]*$"},
+    "environment": {"type":"string","enum":["dev","prod"]},
+    "replicas": {"type":"integer","minimum":2},
+    "user": {"type":"integer","minimum":1},
+    "scaling": {
+      "type":"object",
+      "additionalProperties":false,
+      "required":["enabled","max","cpu"],
+      "properties": {
+        "enabled":{"type":"boolean"},
+        "max":{"type":"integer","minimum":2},
+        "cpu":{"type":"integer","minimum":1,"maximum":100}
+      }
+    }
+  }
+}

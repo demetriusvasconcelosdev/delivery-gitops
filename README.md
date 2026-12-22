@@ -48,3 +48,9 @@ argocd app sync delivery-prod
 ```
 
 A validação local cobre os recursos renderizados pelo Helm e a inicialização da imagem Nginx. A reconciliação e o autoscaling exigem cluster. O pipeline de CI não recebe credenciais de implantação.
+
+## Organização da política de entrega
+
+O [contrato de valores](chart/values.schema.json) verifica os tipos, o ambiente, a porta, o usuário sem privilégios, a sonda e a CPU. As [regras do chart](chart/templates/_policy.tpl) cruzam a capacidade mínima com o ambiente e o teto de escala. Também rejeitam imagens sem versão e a tag `latest`. A renderização separa [implantação](chart/templates/deployment.yaml), [acesso](chart/templates/service.yaml) e [disponibilidade](chart/templates/availability.yaml).
+
+O Argo CD escolhe as entradas de cada ambiente. O script [verify.sh](verify.sh) valida os recursos gerados e testa dez entradas inválidas. Em produção, verifica também se o HPA controla a escala sem um campo de réplicas concorrente no Deployment.
